@@ -277,7 +277,7 @@ func (c *Client) request(ctx context.Context, method, endpoint string, body []by
 	switch c.authType.String() {
 	case string(AuthTypeMTLS):
 		if c.token != "" {
-			req.Header.Add("Authorization", "Bearer "+c.token)
+			req.SetBasicAuth(c.login, c.token)
 		}
 	case string(AuthTypeBearer):
 		req.Header.Add("Authorization", "Bearer "+c.token)
