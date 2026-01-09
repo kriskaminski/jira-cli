@@ -38,6 +38,17 @@ deps:
 build: deps
 	go build -ldflags='$(LDFLAGS)' ./...
 
+build-linux: deps
+	go build -ldflags='$(LDFLAGS)' -o bin/jira-linux-x86-64 ./cmd/jira
+
+build-mac-arm: deps
+	GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 \
+	go build -ldflags='$(LDFLAGS)' -o bin/jira-darwin-arm64 ./cmd/jira
+
+build-mac-amd: deps
+	GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 \
+	go build -ldflags='$(LDFLAGS)' -o bin/jira-darwin-amd64 ./cmd/jira
+
 install:
 	go install -ldflags='$(LDFLAGS)' ./...
 
